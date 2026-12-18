@@ -49,7 +49,7 @@ The seed command creates 5 fictional businesses and 50 fictional feedback record
 bin\rails server
 ```
 
-Open `http://localhost:3000`. The home page displays the sample business directory and latest feedback entries.
+Open `http://localhost:3000`. The home page displays the sample business directory and latest feedback entries. If port 3000 is already in use, start Review Desk on port 3002 with `bin\rails server -p 3002` and open `http://localhost:3002`.
 
 ## Run tests
 
