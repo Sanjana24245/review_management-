@@ -1,0 +1,17 @@
+positive_review:
+  business: acme_studio
+  customer_name: Morgan Avery
+  customer_email: morgan.avery@example.test
+  marketing_consent: true
+  rating: 5
+  comment: The service was friendly and quick.
+  status: new
+
+negative_review:
+  business: river_cafe
+  customer_name: Jamie Taylor
+  customer_email: jamie.taylor@example.test
+  marketing_consent: false
+  rating: 2
+  comment: My order took longer than expected.
+  status: replied

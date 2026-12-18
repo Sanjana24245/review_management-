@@ -1,0 +1,9 @@
+acme_studio:
+  name: Acme Studio
+  city: Austin
+  phone: +1-512-555-0101
+
+river_cafe:
+  name: River Cafe
+  city: Portland
+  phone: +1-503-555-0102
