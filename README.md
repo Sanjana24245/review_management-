@@ -49,7 +49,7 @@ The seed command creates 5 fictional businesses and 50 fictional feedback record
 bin\rails server
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000`. The home page displays the sample business directory and latest feedback entries.
 
 ## Run tests
 

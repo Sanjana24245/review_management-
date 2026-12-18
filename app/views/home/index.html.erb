@@ -1,0 +1,50 @@
+<main class="review-desk-page">
+  <header class="site-header">
+    <a class="brand" href="<%= root_path %>"><span class="brand-mark">R</span><span>Review Desk</span></a>
+    <span class="header-label">CUSTOMER EXPERIENCE</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">FEEDBACK WORKSPACE</p>
+      <h1>Customer feedback,<br><span>clearly organized.</span></h1>
+      <p class="hero-description">A simple overview of customer feedback across your businesses. Review ratings, follow up, and keep every response in view.</p>
+    </div>
+    <div class="hero-orbit" aria-hidden="true"><span>★</span><i></i><b></b></div>
+  </section>
+
+  <section class="summary-grid" aria-label="Feedback summary">
+    <article class="summary-card"><span>Businesses</span><strong><%= @businesses.size %></strong><small>in your workspace</small></article>
+    <article class="summary-card"><span>Feedback entries</span><strong><%= @feedback_count %></strong><small>customer responses</small></article>
+    <article class="summary-card"><span>Average rating</span><strong><%= number_with_precision(@average_rating, precision: 1) %><em> / 5</em></strong><small>across all feedback</small></article>
+  </section>
+
+  <section class="content-grid">
+    <div class="panel business-panel">
+      <div class="panel-heading"><div><p class="eyebrow">YOUR DIRECTORY</p><h2>Businesses</h2></div><span class="count-badge"><%= @businesses.size %></span></div>
+      <div class="business-list">
+        <% @businesses.each do |business| %>
+          <article class="business-row">
+            <span class="business-avatar"><%= business.name.first.upcase %></span>
+            <div class="business-info"><strong><%= business.name %></strong><span><%= business.city %> · <%= business.phone %></span></div>
+            <span class="feedback-count"><%= pluralize(business.feedbacks.size, "review") %></span>
+          </article>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="panel recent-panel">
+      <div class="panel-heading"><div><p class="eyebrow">LATEST RESPONSES</p><h2>Recent feedback</h2></div><span class="live-indicator">Sample data</span></div>
+      <div class="feedback-list">
+        <% @recent_feedback.each do |feedback| %>
+          <article class="feedback-row">
+            <div class="feedback-heading"><strong><%= feedback.customer_name %></strong><span class="rating"><%= "★" * feedback.rating %><span class="rating-muted"><%= "★" * (5 - feedback.rating) %></span></span></div>
+            <p><%= feedback.comment %></p>
+            <div class="feedback-meta"><span><%= feedback.business.name %></span><span class="status-tag status-<%= feedback.status %>"><%= feedback.status.humanize %></span></div>
+          </article>
+        <% end %>
+      </div>
+      <p class="preview-note">Day 1 sample workspace · All customer names and entries are fictional.</p>
+    </div>
+  </section>
+</main>
