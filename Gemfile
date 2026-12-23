@@ -11,5 +11,5 @@ gem "tzinfo-data", platforms: %i[windows jruby]
 gem "devise", "~> 5.0"
 
 group :test do
-  gem "webmock", "~> 3.25"
+  gem "webmock", "~> 5.1"
 end
