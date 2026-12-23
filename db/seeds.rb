@@ -1,15 +1,20 @@
+owner = User.first
+abort "Create an account in the app before loading sample businesses." unless owner
+
 businesses = [
-  { name: "Northstar Coffee", city: "Austin", phone: "+1-512-555-0101" },
-  { name: "Juniper Books", city: "Portland", phone: "+1-503-555-0102" },
-  { name: "Harbor Bicycle Co.", city: "Seattle", phone: "+1-206-555-0103" },
-  { name: "Maple Street Dental", city: "Denver", phone: "+1-303-555-0104" },
-  { name: "Brightside Pet Care", city: "Madison", phone: "+1-608-555-0105" }
+  { name: "Northstar Coffee", address: "410 West 2nd Street, Austin, TX 78701", city: "Austin", phone: "+1-512-555-0101" },
+  { name: "Juniper Books", address: "82 Northwest 23rd Avenue, Portland, OR 97210", city: "Portland", phone: "+1-503-555-0102" },
+  { name: "Harbor Bicycle Co.", address: "1501 Pike Place, Seattle, WA 98101", city: "Seattle", phone: "+1-206-555-0103" },
+  { name: "Maple Street Dental", address: "730 Maple Street, Denver, CO 80220", city: "Denver", phone: "+1-303-555-0104" },
+  { name: "Brightside Pet Care", address: "265 West Main Street, Madison, WI 53703", city: "Madison", phone: "+1-608-555-0105" }
 ]
 
-Feedback.delete_all
-Business.delete_all
+business_records = businesses.map do |attributes|
+  business = owner.businesses.find_or_initialize_by(name: attributes[:name])
+  business.update!(attributes)
+  business
+end
 
-business_records = businesses.map { |attributes| Business.create!(attributes) }
 first_names = %w[Alex Bailey Casey Devon Emerson Finley Gray Harper Jordan Kai]
 last_names = %w[Avery Brooks Carter Diaz Ellis Foster Green Hayes Irwin James]
 comments = [
@@ -24,21 +29,20 @@ comments = [
   "Great value and attentive service.",
   "I would like a faster response next time."
 ]
-statuses = Feedback::STATUSES
 
+Feedback.where(business: business_records, customer_email: (1..50).map { |number| "customer#{number}@example.test" }).delete_all
 50.times do |index|
   business = business_records[index % business_records.length]
   customer_name = "#{first_names[index % first_names.length]} #{last_names[(index * 3) % last_names.length]}"
 
-  Feedback.create!(
-    business: business,
+  business.feedbacks.create!(
     customer_name: customer_name,
     customer_email: "customer#{index + 1}@example.test",
     marketing_consent: index.even?,
     rating: (index % 5) + 1,
     comment: comments[index % comments.length],
-    status: statuses[index % statuses.length]
+    status: Feedback::STATUSES[index % Feedback::STATUSES.length]
   )
 end
 
-puts "Created #{Business.count} businesses and #{Feedback.count} sample feedback entries."
+puts "Created sample businesses and feedback for #{owner.email}."

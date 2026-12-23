@@ -2,7 +2,8 @@ require "test_helper"
 
 class BusinessTest < ActiveSupport::TestCase
   test "valid business is accepted" do
-    business = Business.new(name: "Northwind Books", city: "Denver", phone: "+1-303-555-0171")
+    user = User.create!(email: "business-owner@example.test", password: "password123", password_confirmation: "password123")
+    business = user.businesses.build(name: "Northwind Books", address: "12 Main Street, Denver, CO 80202", city: "Denver", phone: "+1-303-555-0171")
 
     assert_predicate business, :valid?
   end
@@ -14,14 +15,16 @@ class BusinessTest < ActiveSupport::TestCase
     assert_includes business.errors.attribute_names, :name
     assert_includes business.errors.attribute_names, :city
     assert_includes business.errors.attribute_names, :phone
+    assert_includes business.errors.attribute_names, :address
   end
 
   test "business fields are trimmed before validation" do
-    business = Business.new(name: "  Northwind Books  ", city: "  Denver  ", phone: "  303-555-0171  ")
+    business = Business.new(name: "  Northwind Books  ", address: "  12 Main Street  ", city: "  Denver  ", phone: "  303-555-0171  ")
     business.valid?
 
     assert_equal "Northwind Books", business.name
     assert_equal "Denver", business.city
+    assert_equal "12 Main Street", business.address
     assert_equal "303-555-0171", business.phone
   end
 

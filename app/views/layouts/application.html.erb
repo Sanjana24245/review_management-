@@ -17,6 +17,30 @@
   </head>
 
   <body>
+    <header class="app-nav"><div class="nav-inner">
+      <%= link_to root_path, class: "brand" do %><span class="brand-mark">R</span><span>Review Desk</span><% end %>
+      <nav><%= link_to "Leave a review", public_reviews_path, class: "nav-link" %><% if user_signed_in? %><%= link_to "Businesses", businesses_path, class: "nav-link" %><%= link_to "Feedback", all_feedbacks_path, class: "nav-link" %><span class="nav-user"><%= current_user.email %></span><%= button_to "Log out", destroy_user_session_path, method: :delete, class: "nav-button" %><% else %><%= link_to "Log in", new_user_session_path, class: "nav-link" %><%= link_to "Create account", new_user_registration_path, class: "button button-small" %><% end %></nav>
+    </div></header>
+    <% if notice.present? || alert.present? %><div class="flash-wrap"><% if notice.present? %><p class="flash flash-notice"><%= notice %></p><% end %><% if alert.present? %><p class="flash flash-alert"><%= alert %></p><% end %></div><% end %>
     <%= yield %>
+    <script>
+      document.addEventListener("click", (event) => {
+        const previous = event.target.closest("[data-slider-prev]");
+        const next = event.target.closest("[data-slider-next]");
+        const button = previous || next;
+        if (!button) return;
+
+        const slider = button.closest("[data-photo-slider]");
+        const slides = slider.querySelectorAll(".slider-slide");
+        if (slides.length < 2) return;
+
+        const direction = next ? 1 : -1;
+        const currentIndex = Number(slider.dataset.index || 0);
+        const nextIndex = (currentIndex + direction + slides.length) % slides.length;
+        slider.dataset.index = nextIndex;
+        slider.querySelector("[data-slider-track]").style.transform = `translateX(-${nextIndex * 100}%)`;
+        slider.querySelector("[data-slider-count]").textContent = `${nextIndex + 1} / ${slides.length}`;
+      });
+    </script>
   </body>
 </html>

@@ -1,5 +1,6 @@
 class Feedback < ApplicationRecord
   STATUSES = %w[new replied closed].freeze
+  MAILCHIMP_SYNC_STATUSES = %w[skipped synced failed].freeze
 
   belongs_to :business
 
@@ -11,9 +12,11 @@ class Feedback < ApplicationRecord
   validates :rating, inclusion: { in: 1..5 }
   validates :comment, presence: true, length: { maximum: 2_000 }
   validates :status, inclusion: { in: STATUSES }
+  validates :mailchimp_sync_status, inclusion: { in: MAILCHIMP_SYNC_STATUSES }
 
   scope :newest_first, -> { order(created_at: :desc, id: :desc) }
   scope :for_business, ->(business) { where(business: business) }
+  scope :with_business, -> { includes(business: { profile_photo_attachment: :blob }) }
 
   private
 

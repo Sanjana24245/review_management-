@@ -1,0 +1,31 @@
+.business-cover { width: 100%; height: 220px; overflow: hidden; margin-bottom: 22px; border-radius: 13px; background: linear-gradient(135deg,#edf0ff,#f8faff); }
+.business-cover img { width: 100%; height: 100%; object-fit: cover; }
+.business-cover span, .public-business-image > span { display: grid; width: 100%; height: 100%; place-items: center; color: #405ee8; font-size: 58px; font-weight: 800; }
+.public-url { display: block; padding: 12px; border: 1px solid #dce2ec; border-radius: 8px; background: #fff; color: #405ee8; font-size: 13px; overflow-wrap: anywhere; }
+.gallery-section { margin-top: 25px; }
+.gallery-section h2 { font-size: 17px; }
+.photo-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.photo-gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; }
+.form-photo-preview { width: 120px; height: 100px; margin-top: 6px; border-radius: 9px; object-fit: cover; }
+.gallery-edit-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: #778399; font-size: 12px; }
+.gallery-edit-row img { width: 54px; height: 48px; border-radius: 7px; object-fit: cover; }
+.remove-photo { margin-left: auto; }
+.public-business-image { display: block; height: 170px; overflow: hidden; margin: -20px -20px 0; border-radius: 16px 16px 0 0; background: linear-gradient(135deg,#edf0ff,#f8faff); }
+.public-business-image img { width: 100%; height: 100%; object-fit: cover; }
+.public-business-body { padding-top: 1px; }
+.public-business-body .muted { min-height: 42px; }
+.public-review-button { margin-top: 12px; }
+.review-business-summary { display: flex; align-items: center; gap: 14px; margin: 20px 0; }
+.review-business-summary img { width: 70px; height: 70px; border-radius: 13px; object-fit: cover; }
+.review-business-summary .eyebrow { margin: 0 0 5px; }
+.review-business-summary h1 { margin: 0; font-size: 25px; }
+.review-business-summary .muted { margin: 3px 0 0; font-size: 12px; }
+.public-mini-gallery { display: flex; gap: 8px; overflow-x: auto; margin: 10px 0 20px; }
+.public-mini-gallery img { width: 92px; height: 72px; flex: 0 0 auto; border-radius: 8px; object-fit: cover; }
+.review-question { margin: 23px 0 4px; font-size: 19px; }
+.review-business-name { display: block; margin-top: 3px; }
+.review-business-name a { color: #405ee8; font-size: 11px; text-decoration: none; }
+.review-person { display: flex; align-items: center; gap: 11px; }
+.feedback-business-photo { width: 43px; height: 43px; flex: 0 0 auto; border-radius: 11px; object-fit: cover; }
+.feedback-business-placeholder { display: grid; place-items: center; background: #edf0ff; color: #405ee8; font-size: 17px; font-weight: 800; }
+@media (max-width: 760px) { .photo-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }.photo-gallery img { height: 120px; }.business-cover { height: 170px; } }

@@ -1,0 +1,5 @@
+<div class="mailchimp-sync-row">
+  <span class="mailchimp-sync mailchimp-<%= feedback.mailchimp_sync_status %>">Mailchimp: <%= feedback.mailchimp_sync_status.humanize %></span>
+  <% if feedback.mailchimp_sync_error.present? %><span class="mailchimp-sync-error"><%= feedback.mailchimp_sync_error %></span><% end %>
+  <% if feedback.mailchimp_sync_status == "failed" && feedback.marketing_consent? %><%= button_to "Retry Mailchimp sync", retry_feedback_mailchimp_path(feedback), method: :post, class: "button button-light button-small" %><% end %>
+</div>

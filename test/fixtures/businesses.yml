@@ -1,9 +1,11 @@
 acme_studio:
   name: Acme Studio
+  address: 100 Congress Avenue, Austin, TX 78701
   city: Austin
   phone: +1-512-555-0101
 
 river_cafe:
   name: River Cafe
+  address: 25 River Street, Portland, OR 97204
   city: Portland
   phone: +1-503-555-0102
