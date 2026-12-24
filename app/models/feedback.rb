@@ -1,6 +1,6 @@
 class Feedback < ApplicationRecord
   STATUSES = %w[new replied closed].freeze
-  MAILCHIMP_SYNC_STATUSES = %w[skipped synced failed].freeze
+  MAILCHIMP_SYNC_STATUSES = %w[pending skipped synced failed].freeze
 
   belongs_to :business
 
@@ -11,6 +11,7 @@ class Feedback < ApplicationRecord
   validates :marketing_consent, inclusion: { in: [true, false] }
   validates :rating, inclusion: { in: 1..5 }
   validates :comment, presence: true, length: { maximum: 2_000 }
+  validates :source, presence: true
   validates :status, inclusion: { in: STATUSES }
   validates :mailchimp_sync_status, inclusion: { in: MAILCHIMP_SYNC_STATUSES }
 

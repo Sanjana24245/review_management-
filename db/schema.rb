@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_22_100000) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_23_100300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -68,13 +68,15 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_22_100000) do
     t.string "mailchimp_sync_status", default: "skipped", null: false
     t.string "mailchimp_sync_error"
     t.datetime "mailchimp_synced_at"
+    t.string "source", default: "public_form", null: false
+    t.datetime "owner_alert_sent_at"
     t.index ["business_id", "created_at"], name: "index_feedbacks_on_business_id_and_created_at"
     t.index ["business_id"], name: "index_feedbacks_on_business_id"
     t.index ["customer_email"], name: "index_feedbacks_on_customer_email"
     t.index ["mailchimp_sync_status"], name: "index_feedbacks_on_mailchimp_sync_status"
     t.index ["status"], name: "index_feedbacks_on_status"
     t.check_constraint "rating >= 1 AND rating <= 5", name: "feedbacks_rating_between_1_and_5"
-    t.check_constraint "status::text = ANY (ARRAY['new'::character varying, 'replied'::character varying, 'closed'::character varying]::text[])", name: "feedbacks_status_is_valid"
+    t.check_constraint "status::text = ANY (ARRAY['new'::character varying::text, 'replied'::character varying::text, 'closed'::character varying::text])", name: "feedbacks_status_is_valid"
   end
 
   create_table "users", force: :cascade do |t|

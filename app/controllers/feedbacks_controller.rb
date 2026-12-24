@@ -24,8 +24,9 @@ class FeedbacksController < ApplicationController
 
   def retry_mailchimp
     feedback = Feedback.joins(:business).where(businesses: { user_id: current_user.id }).find(params[:id])
-    result = MailchimpService.new.sync(feedback)
-    redirect_to all_feedbacks_path, (result.status == "synced" ? { notice: result.message } : { alert: result.message })
+    feedback.update!(mailchimp_sync_status: "pending", mailchimp_sync_error: nil)
+    MailchimpSyncJob.perform_later(feedback.id)
+    redirect_to all_feedbacks_path, notice: "Mailchimp sync has been queued."
   end
 
   def new
@@ -35,9 +36,14 @@ class FeedbacksController < ApplicationController
   def create
     @feedback = @business.feedbacks.new(feedback_params)
     @feedback.status = "new"
+    @feedback.source = "public_form"
 
     if @feedback.save
-      @mailchimp_result = MailchimpService.new.sync(@feedback)
+      if @feedback.marketing_consent?
+        @feedback.update!(mailchimp_sync_status: "pending")
+        MailchimpSyncJob.perform_later(@feedback.id)
+      end
+      LowRatingOwnerEmailJob.perform_later(@feedback.id) if @feedback.rating <= 2
       render :thank_you, status: :created
     else
       render :new, status: :unprocessable_entity
