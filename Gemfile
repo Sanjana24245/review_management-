@@ -2,7 +2,7 @@ source "https://rubygems.org"
 
 ruby ">= 3.2.0"
 
-gem "rails", "~> 8.0.0"
+gem "rails", "~> 8.1.0"
 gem "pg", "~> 1.7"
 gem "puma", "~> 8.1"
 gem "propshaft", "~> 1.3"

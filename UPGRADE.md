@@ -18,3 +18,10 @@ Use the last branch or commit whose tests passed. Restore its `Gemfile` and `Gem
 - Rails added three Active Storage migrations; applied them in development and test databases.
 - Issue fixed: the new job test could not load `minitest/mock` after the dependency update. Replaced that mock with WebMock stubs, so the Mailchimp test stays offline.
 - Verification: `bundle exec rails test` passed (30 tests, 110 assertions, 0 failures, 0 errors).
+
+## Rails 8.1 checkpoint
+
+- Rails target resolved to 8.1.4.1. Ruby remains 3.4.12.
+- Ran `bundle exec rails app:update`, reviewed generated files, preserved the development Letter Opener and test Active Job adapter, and changed `config.load_defaults` to `8.1`.
+- Verification: `bundle exec rails test` passed (30 tests, 110 assertions, 0 failures, 0 errors).
+- No Rails deprecation warnings appeared in the test run.
